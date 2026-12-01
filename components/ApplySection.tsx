@@ -1,41 +1,54 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import Image from "next/image";
+import { ArrowRight, GraduationCap, Stethoscope, Briefcase, HeartHandshake } from "lucide-react";
+import Reveal from "./Reveal";
 
 const supports = [
-  "Education support",
-  "Healthcare opportunities",
-  "Business support",
-  "Community projects",
+  { icon: GraduationCap, title: "Undergraduate & graduate scholarships", desc: "Tuition, school fees and learning resources." },
+  { icon: Stethoscope, title: "Healthcare opportunities", desc: "Career growth for nurses and health professionals." },
+  { icon: Briefcase, title: "Business empowerment", desc: "Start-up and expansion support for entrepreneurs." },
+  { icon: HeartHandshake, title: "Community projects", desc: "Funding for projects with lasting local impact." },
 ];
 
 export default function ApplySection() {
   return (
-    <section id="apply" className="section bg-dark text-center" style={{ paddingTop: "4rem", paddingBottom: "4rem" }}>
-      <div className="container max-w-600 mx-auto">
-        <span className="eyebrow">Apply for Support</span>
-        <h2 className="text-[clamp(1.5rem,4vw,2.25rem)] font-extrabold mb-4 text-white">
-          Need support for your next step?
-        </h2>
-        <p style={{ fontSize: "0.9375rem", marginBottom: "1.5rem", color: "rgba(255,255,255,0.75)", lineHeight: 1.7 }}>
-          Applications are open for:
-        </p>
+    <section id="apply" className="apply-cta">
+      <Image src="/apply-bg.jpg" alt="" fill sizes="100vw" className="apply-cta-bg" />
+      <div className="apply-cta-overlay" aria-hidden />
 
-        <div className="card-grid cols-2" style={{ maxWidth: 480, margin: "0 auto 2rem" }}>
-          {supports.map((s, i) => (
-            <div key={i} style={{ textAlign: "left", padding: "1.25rem 1.5rem" }}>
-              <span style={{ color: "var(--gold-300)", fontWeight: 600, fontSize: "0.9rem" }}>✦ {s}</span>
-            </div>
+      <div className="container apply-cta-inner">
+        <Reveal className="apply-cta-copy">
+          <span className="eyebrow">Apply for Support</span>
+          <h2 className="apply-cta-title">
+            Need support for your <span className="gradient-text">next step?</span>
+          </h2>
+          <p className="apply-cta-lead">
+            Applications are open. Tell us about your goals, upload your documents securely, and our team will review every application on merit.
+          </p>
+          <div className="flex gap-3 flex-wrap">
+            <Link href="/apply" className="btn btn-gold">
+              Start your application <ArrowRight size={16} />
+            </Link>
+            <Link href="/apply#requirements" className="btn btn-glass">
+              See requirements
+            </Link>
+          </div>
+        </Reveal>
+
+        <ul className="apply-cta-list">
+          {supports.map(({ icon: Icon, title, desc }, i) => (
+            <Reveal as="li" key={title} delay={i * 90}>
+              <Link href="/apply#apply-form" className="apply-cta-item">
+                <span className="apply-cta-icon"><Icon size={20} /></span>
+                <div>
+                  <p className="apply-cta-item-title">{title}</p>
+                  <p className="apply-cta-item-desc">{desc}</p>
+                </div>
+                <ArrowRight size={16} className="apply-cta-arrow" />
+              </Link>
+            </Reveal>
           ))}
-        </div>
-
-        <div className="flex gap-3 justify-center flex-wrap">
-          <Link href="/apply" className="btn btn-gold inline-flex items-center gap-2">
-            Click below to apply <ArrowRight size={15} />
-          </Link>
-          <Link href="#about" className="btn btn-outline">
-            Learn More
-          </Link>
-        </div>
+        </ul>
       </div>
     </section>
   );

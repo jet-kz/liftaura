@@ -1,3 +1,4 @@
+import Reveal from "./Reveal";
 const pillars = [
   { title: "Openness",       desc: "Clear guidelines and communication throughout our entire process." },
   { title: "Accountability", desc: "Every application and contribution is handled with the utmost integrity." },
@@ -12,7 +13,7 @@ export default function TransparencySection() {
           {/* Left: pillars */}
           <div className="card-grid cols-1" style={{ maxWidth: 460, margin: "0 auto" }}>
             {pillars.map((p, i) => (
-              <div key={i}>
+              <Reveal key={i} delay={i * 120}>
                 <div className={`icon-box ${i === 1 ? "icon-box-gold" : "icon-box-blue"}`}>
                   <span style={{ fontWeight: 900, fontSize: "1rem" }}>{i + 1}</span>
                 </div>
@@ -20,7 +21,7 @@ export default function TransparencySection() {
                   {p.title}
                 </h3>
                 <p style={{ fontSize: "0.875rem", color: "var(--text-muted)", lineHeight: 1.65 }}>{p.desc}</p>
-              </div>
+              </Reveal>
             ))}
           </div>
 

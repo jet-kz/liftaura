@@ -1,3 +1,4 @@
+import Reveal from "./Reveal";
 import { GraduationCap, Stethoscope, Briefcase, HeartHandshake } from "lucide-react";
 
 const categories = [
@@ -41,7 +42,7 @@ export default function SupportCategoriesSection() {
 
         <div className="card-grid cols-2 cols-4" style={{ maxWidth: 960, margin: "0 auto" }}>
           {categories.map(({ icon: Icon, title, desc, boxClass }, i) => (
-            <div key={i}>
+            <Reveal key={i} delay={i * 100}>
               <div className={`icon-box ${boxClass}`}>
                 <Icon size={22} />
               </div>
@@ -51,7 +52,7 @@ export default function SupportCategoriesSection() {
               <p style={{ fontSize: "0.875rem", color: "var(--text-muted)", lineHeight: 1.65 }}>
                 {desc}
               </p>
-            </div>
+            </Reveal>
           ))}
         </div>
       </div>

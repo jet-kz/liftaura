@@ -66,7 +66,7 @@ export default function TermsPage() {
   ];
 
   return (
-    <main>
+    <>
       {/* HERO */}
       <section className="bg-dark hero-wrapper w-full hero-half">
         <div className="absolute inset-0 z-0">
@@ -152,6 +152,6 @@ export default function TermsPage() {
       </section>
 
       <CTASection />
-    </main>
+    </>
   );
 }

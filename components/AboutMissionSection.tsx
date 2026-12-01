@@ -1,5 +1,6 @@
+import Reveal from "./Reveal";
 import Link from "next/link";
-import Image from "next/image";
+import FramedImage from "./FramedImage";
 import { ArrowRight } from "lucide-react";
 
 export default function AboutMissionSection() {
@@ -7,7 +8,7 @@ export default function AboutMissionSection() {
     <section className="section bg-white">
       <div className="container">
         <div className="grid-2 items-center">
-          <div className="flex flex-col justify-center">
+          <Reveal className="flex flex-col justify-center">
             <span className="eyebrow">Who We Are</span>
             <h2 className="section-title">Liftaura Initiative</h2>
             <div className="divider" />
@@ -23,17 +24,10 @@ export default function AboutMissionSection() {
             <Link href="/contact" className="btn btn-outline text-[0.8125rem]" style={{ width: "fit-content" }}>
               Partner With Us <ArrowRight size={14} className="inline ml-1" />
             </Link>
-          </div>
+          </Reveal>
 
           {/* Image side */}
-          <div className="relative h-[400px] w-full rounded-2xl overflow-hidden shadow-xl">
-            <Image
-              src="/hand.webp"
-              alt="A giving hand"
-              fill
-              className="object-cover"
-            />
-          </div>
+          <FramedImage src="/hand.webp" alt="A giving hand" side="right" accent="blue" />
         </div>
       </div>
     </section>

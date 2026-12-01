@@ -1,5 +1,6 @@
+import Reveal from "./Reveal";
 import Link from "next/link";
-import Image from "next/image";
+import FramedImage from "./FramedImage";
 import { ArrowRight } from "lucide-react";
 
 export default function IntroSection() {
@@ -8,7 +9,7 @@ export default function IntroSection() {
       <div className="container">
         <div className="grid-2 items-center">
           {/* Text side */}
-          <div className="flex flex-col justify-center">
+          <Reveal className="flex flex-col justify-center">
             <span className="eyebrow">Introduction</span>
             <h2 className="section-title">Liftaura Initiative</h2>
             <div className="divider" />
@@ -26,17 +27,10 @@ export default function IntroSection() {
             <Link href="#apply" className="btn btn-outline text-[0.8125rem]" style={{ width: "fit-content" }}>
               Join Our Community <ArrowRight size={14} className="inline ml-1" />
             </Link>
-          </div>
+          </Reveal>
 
           {/* Featured Image side */}
-          <div className="relative h-[400px] w-full rounded-2xl overflow-hidden shadow-xl">
-            <Image
-              src="/communityservice.jpg"
-              alt="Community Service"
-              fill
-              className="object-cover"
-            />
-          </div>
+          <FramedImage src="/communityservice.jpg" alt="Community service" side="left" accent="gold" />
         </div>
       </div>
     </section>

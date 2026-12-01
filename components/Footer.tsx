@@ -7,17 +7,16 @@ const LinkedinIcon = () => <svg viewBox="0 0 24 24" width="14" height="14" strok
 
 const links = {
   Initiative: [
-    { href: "#about",        label: "About Us" },
-    { href: "#support",      label: "What We Support" },
-    { href: "#process",      label: "Our Process" },
-    { href: "#apply",        label: "Apply" },
+    { href: "/about",        label: "About Us" },
+    { href: "/#support",     label: "What We Support" },
+    { href: "/#process",     label: "Our Process" },
+    { href: "/apply",        label: "Apply" },
     { href: "/terms",        label: "Terms and Conditions" },
   ],
   "Get Involved": [
-    { href: "#",             label: "Contribute" },
-    { href: "#",             label: "Volunteer" },
-    { href: "#",             label: "Partner With Us" },
-    { href: "#",             label: "FAQ" },
+    { href: "/#donate",      label: "Donate" },
+    { href: "/contact",      label: "Volunteer" },
+    { href: "/contact",      label: "Partner With Us" },
   ],
   Connect: [
     { href: "#", icon: <InstagramIcon />, label: "Instagram" },
@@ -28,7 +27,7 @@ const links = {
 
 export default function Footer() {
   return (
-    <footer className="bg-dark" style={{ borderTop: "1px solid var(--border-dark)" }}>
+    <footer className="bg-dark">
       <div className="container" style={{ paddingTop: "3.5rem", paddingBottom: "1.5rem" }}>
         <div className="footer-grid">
           {/* Brand */}
@@ -76,7 +75,6 @@ export default function Footer() {
           className="flex-wrap-center"
           style={{
             paddingTop: "1.25rem", marginTop: "2.5rem",
-            borderTop: "1px solid var(--border-dark)",
             justifyContent: "space-between",
             color: "var(--text-muted)",
           }}
