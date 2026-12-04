@@ -13,6 +13,7 @@ import {
   type CategoryId,
 } from "@/lib/application-config";
 import DocumentUpload, { type UploadState } from "./DocumentUpload";
+import PaymentDetails from "./PaymentDetails";
 
 const STEPS = ["Personal", "Category", "Background", "Request", "Merit", "Documents"];
 
@@ -397,6 +398,10 @@ export default function ApplicationForm() {
                 </div>
               </div>
             )}
+
+            <div className="mt-8">
+              <PaymentDetails />
+            </div>
 
             <label className="flex items-start gap-3 cursor-pointer mt-4 text-sm">
               <input type="checkbox" className="mt-1" checked={consent} onChange={(e) => setConsent(e.target.checked)} />

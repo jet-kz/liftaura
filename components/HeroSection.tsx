@@ -30,8 +30,8 @@ export default function HeroSection() {
           <Link href="/apply" className="btn btn-gold btn-lg">
             Apply for support <ArrowRight size={16} />
           </Link>
-          <Link href="/#donate" className="btn btn-glass btn-lg">
-            Donate
+          <Link href="/#about-us" className="btn btn-glass btn-lg">
+            Learn about us
           </Link>
         </div>
       </div>

@@ -3,7 +3,6 @@
 import { useState } from "react";
 import Image from "next/image";
 import { Mail, MapPin, Phone, Send, ArrowRight, Loader2, CheckCircle2, AlertCircle } from "lucide-react";
-import DonateSection from "@/components/DonateSection";
 import { SITE } from "@/lib/application-config";
 
 const EMPTY = { name: "", email: "", subject: "", message: "" };
@@ -45,7 +44,6 @@ export default function ContactPage() {
     "Partner as an organization",
     "Sponsor an applicant cohort",
     "Volunteer as a reviewer",
-    "Donate to the initiative",
     "Host a community event",
   ];
 
@@ -153,8 +151,6 @@ export default function ContactPage() {
           </div>
         </div>
       </section>
-
-      <DonateSection />
     </>
   );
 }

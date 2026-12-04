@@ -14,7 +14,6 @@ const links = {
     { href: "/terms",        label: "Terms and Conditions" },
   ],
   "Get Involved": [
-    { href: "/#donate",      label: "Donate" },
     { href: "/contact",      label: "Volunteer" },
     { href: "/contact",      label: "Partner With Us" },
   ],

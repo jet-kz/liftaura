@@ -4,8 +4,7 @@ import SupportCategoriesSection from "@/components/SupportCategoriesSection";
 import ProcessSection from "@/components/ProcessSection";
 import ApplySection from "@/components/ApplySection";
 import TransparencySection from "@/components/TransparencySection";
-import FounderSection from "@/components/FounderSection";
-import DonateSection from "@/components/DonateSection";
+import AboutUsSection from "@/components/AboutUsSection";
 
 export default function Home() {
   return (
@@ -13,11 +12,10 @@ export default function Home() {
       <HeroSection />
       <IntroSection />
       <SupportCategoriesSection />
-      <FounderSection />
+      <AboutUsSection />
       <ProcessSection />
       <ApplySection />
       <TransparencySection />
-      <DonateSection />
     </>
   );
 }

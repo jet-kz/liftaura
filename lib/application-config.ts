@@ -206,7 +206,8 @@ export const SITE = {
   email: "liftaurainitiative@gmail.com",
   phone: "08089842759",
   location: "Delta State, Nigeria",
-  donation: {
+  /** Bank account shown on the application form's final step. */
+  payment: {
     accountNumber: "3002198013",
     accountName: "Amjuunique",
     bankName: "The Liftaura Initiative Concept", // TODO: add bank name
