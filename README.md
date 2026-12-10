@@ -11,7 +11,7 @@ Next.js full-stack site: public website, online application form with secure doc
 
 ## Setup
 
-1. Create a project at [supabase.com](https://supabase.com). In **SQL Editor**, run [`supabase/schema.sql`](supabase/schema.sql).
+1. Create a project at [supabase.com](https://supabase.com). Set `SUPABASE_DB_URL` in `.env.local` and run `npm run db:push` (or paste [`supabase/migrations/20261210000000_init.sql`](supabase/migrations/20261210000000_init.sql) into the **SQL Editor**).
 2. Copy `.env.example` to `.env.local` and fill in the values:
    - `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` (Project Settings → API). Keep the service-role key secret.
    - SMTP settings. For Gmail, turn on 2-step verification and create an **App Password** for `SMTP_PASS`.

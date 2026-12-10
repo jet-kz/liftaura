@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "db:push": "node --env-file=.env.local -e \"require('child_process').execSync('supabase db push --db-url '+JSON.stringify(process.env.SUPABASE_DB_URL),{stdio:'inherit'})\""
   },
   "dependencies": {
     "@heroicons/react": "^2.2.0",

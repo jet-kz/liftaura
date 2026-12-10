@@ -1,10 +1,16 @@
 import { randomBytes } from "node:crypto";
-import { ALLOWED_FILE_TYPES, CATEGORY_DOCUMENTS, GENERAL_DOCUMENTS, MAX_FILE_SIZE } from "@/lib/application-config";
+import {
+  ALLOWED_FILE_TYPES,
+  CATEGORY_DOCUMENTS,
+  GENERAL_DOCUMENTS,
+  MAX_FILE_SIZE,
+  PAYMENT_DOCUMENT,
+} from "@/lib/application-config";
 import { DOCUMENTS_BUCKET, supabaseAdmin } from "@/lib/supabase";
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const KNOWN_SLOTS = new Set(
-  [...GENERAL_DOCUMENTS, ...Object.values(CATEGORY_DOCUMENTS).flat()].map((d) => d.id)
+  [...GENERAL_DOCUMENTS, ...Object.values(CATEGORY_DOCUMENTS).flat(), PAYMENT_DOCUMENT].map((d) => d.id)
 );
 
 function bad(message: string, status = 400) {

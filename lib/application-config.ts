@@ -87,6 +87,14 @@ export const GENERAL_DOCUMENTS: DocumentSlot[] = [
   },
 ];
 
+/** Receipt for the application payment, uploaded under the bank details on the last step. */
+export const PAYMENT_DOCUMENT: DocumentSlot = {
+  id: "payment_proof",
+  label: "Proof of payment",
+  description: "Bank transfer receipt or screenshot showing the amount, date and the account you paid into.",
+  requirement: "required",
+};
+
 const FINANCIAL_NEED: DocumentSlot = {
   id: "financial_need",
   label: "Statement of financial need",
@@ -155,7 +163,7 @@ export function getCategoryDocuments(category: string, educationLevel?: string |
 }
 
 export function getAllDocuments(category: string, educationLevel?: string | null): DocumentSlot[] {
-  return [...GENERAL_DOCUMENTS, ...getCategoryDocuments(category, educationLevel)];
+  return [...GENERAL_DOCUMENTS, ...getCategoryDocuments(category, educationLevel), PAYMENT_DOCUMENT];
 }
 
 export function categoryLabel(category: string, educationLevel?: string | null, otherCategory?: string | null) {

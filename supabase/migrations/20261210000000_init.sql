@@ -1,4 +1,4 @@
--- Liftaura Initiative — run this once in the Supabase SQL editor.
+-- Liftaura Initiative — initial schema. Apply with: npm run db:push
 
 create table if not exists public.applications (
   id               uuid primary key default gen_random_uuid(),

@@ -8,6 +8,7 @@ import {
   CATEGORIES,
   EDUCATION_LEVELS,
   GENERAL_DOCUMENTS,
+  PAYMENT_DOCUMENT,
   categoryLabel,
   getCategoryDocuments,
   type CategoryId,
@@ -82,7 +83,7 @@ export default function ApplicationForm() {
     () => (form.supportCategory ? getCategoryDocuments(form.supportCategory, form.educationLevel) : []),
     [form.supportCategory, form.educationLevel]
   );
-  const allDocs = useMemo(() => [...GENERAL_DOCUMENTS, ...categoryDocs], [categoryDocs]);
+  const allDocs = useMemo(() => [...GENERAL_DOCUMENTS, ...categoryDocs, PAYMENT_DOCUMENT], [categoryDocs]);
 
   const validate = (s: number): string[] => {
     const e: string[] = [];
@@ -399,8 +400,16 @@ export default function ApplicationForm() {
               </div>
             )}
 
-            <div className="mt-8">
+            <div className="mt-8 flex-col gap-6">
               <PaymentDetails />
+              <DocumentUpload
+                index={GENERAL_DOCUMENTS.length + categoryDocs.length + 1}
+                slot={PAYMENT_DOCUMENT}
+                draftId={draftId}
+                value={docs[PAYMENT_DOCUMENT.id]}
+                onChange={(s) => setDoc(PAYMENT_DOCUMENT.id, s)}
+                highlightMissing={showMissingDocs}
+              />
             </div>
 
             <label className="flex items-start gap-3 cursor-pointer mt-4 text-sm">
