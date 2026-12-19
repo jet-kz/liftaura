@@ -1,44 +1,37 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, ChevronDown } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import Lifted from "./Lifted";
 
 export default function HeroSection() {
   return (
-    <section className="hero2">
+    <section className="hero2" aria-labelledby="hero-title">
       <div className="hero2-media" aria-hidden>
         <Image src="/empowerment.jpg" alt="" fill priority quality={90} sizes="100vw" className="hero2-img" />
       </div>
       <div className="hero2-overlay" aria-hidden />
 
-      <div className="container hero2-inner hero-content">
-        <p className="hero2-eyebrow">Community · Opportunity · Impact</p>
-
-        <h1 className="hero2-title">
-          <span className="gradient-text">Liftaura</span> Initiative
-        </h1>
+      <div className="container hero2-inner">
+        <h1 id="hero-title" className="hero2-title">Liftaura Initiative</h1>
 
         <p className="hero2-tagline">
-          Big dreams start small. We help them rise<span className="hero2-stop">.</span>
+          Big dreams start small. We help them <Lifted>rise</Lifted>.
         </p>
 
         <p className="hero2-lead">
-          A community-driven platform lifting people through scholarships, healthcare careers,
-          business support and community projects.
+          We fund scholarships, healthcare careers, small businesses and community projects, and we choose who
+          receives support on merit.
         </p>
 
         <div className="hero2-ctas">
-          <Link href="/apply" className="btn btn-gold btn-lg">
-            Apply for support <ArrowRight size={16} />
+          <Link href="/apply" className="hero2-cta">
+            Apply for support <ArrowRight size={18} aria-hidden />
           </Link>
-          <Link href="/#about-us" className="btn btn-glass btn-lg">
-            Learn about us
+          <Link href="/#process" className="hero2-link">
+            How selection works
           </Link>
         </div>
       </div>
-
-      <a href="#about" className="hero2-scroll" aria-label="Scroll to content">
-        <ChevronDown size={18} />
-      </a>
     </section>
   );
 }

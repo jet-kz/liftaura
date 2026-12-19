@@ -1,35 +1,51 @@
-import { GraduationCap, Stethoscope, Briefcase, HeartHandshake, Eye, Shield } from "lucide-react";
+import Link from "next/link";
+import { CATEGORIES, type CategoryId } from "@/lib/application-config";
 
-const pillars = [
-  { icon: GraduationCap, title: "Education Access", desc: "Breaking barriers to quality education through scholarships and academic support." },
-  { icon: Stethoscope,   title: "Healthcare Careers", desc: "Opening pathways into the healthcare sector for aspiring professionals." },
-  { icon: Briefcase,     title: "Business Growth",   desc: "Empowering entrepreneurs with resources to launch and scale their ventures." },
-  { icon: HeartHandshake,title: "Community Projects", desc: "Funding initiatives that uplift entire communities from within." },
-  { icon: Shield,        title: "Verified Process",  desc: "A rigorous but fair merit-based selection that ensures genuine impact." },
-  { icon: Eye,           title: "Full Transparency", desc: "Regular updates on projects, beneficiaries, and community activities." },
+const PROMISES = [
+  {
+    title: "Selection on merit",
+    body: "Every applicant is assessed against published eligibility criteria and the requirements of their programme. Who you know plays no part.",
+  },
+  {
+    title: "Work done in the open",
+    body: "We publish regular updates on our projects, the people we support and our community activities, so anyone can see where support goes.",
+  },
+];
+
+const AREAS: { id: CategoryId; title: string }[] = [
+  { id: "education", title: "Education and scholarships" },
+  { id: "healthcare", title: "Healthcare careers" },
+  { id: "business", title: "Small business support" },
+  { id: "community", title: "Community projects" },
 ];
 
 export default function AboutValuesSection() {
   return (
-    <section className="section bg-light">
+    <section className="section bg-light" aria-labelledby="values-title">
       <div className="container">
-        <div className="text-center mb-10">
-          <span className="eyebrow">What We Stand For</span>
-          <h2 className="section-title">Our Values & Focus Areas</h2>
-          <p className="section-desc mx-auto">
-            Six pillars that guide every decision we make and every life we touch.
-          </p>
-        </div>
-        <div className="card-grid cols-3">
-          {pillars.map(({ icon: Icon, title, desc }, i) => (
-            <div key={i}>
-              <div className={`icon-box ${i % 2 === 0 ? "icon-box-blue" : "icon-box-gold"}`}>
-                <Icon size={22} />
-              </div>
-              <h3 style={{ fontSize: "1rem", fontWeight: 700, color: "var(--text-dark)", marginBottom: "0.5rem" }}>{title}</h3>
-              <p style={{ fontSize: "0.875rem", color: "var(--text-muted)", lineHeight: 1.65 }}>{desc}</p>
+        <h2 id="values-title" className="display-title values-title">What we fund, and how we decide</h2>
+        <p className="values-lead">Two promises about how every application is handled, and the four areas we support.</p>
+
+        <div className="values-promises">
+          {PROMISES.map((p) => (
+            <div key={p.title}>
+              <h3>{p.title}</h3>
+              <p>{p.body}</p>
             </div>
           ))}
+        </div>
+
+        <div className="values-areas">
+          <h3 className="values-areas-title">Where we work</h3>
+          <dl>
+            {AREAS.map(({ id, title }) => (
+              <div key={id}>
+                <dt>{title}</dt>
+                <dd>{CATEGORIES.find((c) => c.id === id)?.description}</dd>
+              </div>
+            ))}
+          </dl>
+          <Link href="/#support" className="values-more">See what each area asks for</Link>
         </div>
       </div>
     </section>

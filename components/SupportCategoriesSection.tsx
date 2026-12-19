@@ -1,60 +1,67 @@
-import Reveal from "./Reveal";
-import { GraduationCap, Stethoscope, Briefcase, HeartHandshake } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { CATEGORIES, EDUCATION_LEVELS, getCategoryDocuments, type CategoryId } from "@/lib/application-config";
 
-const categories = [
-  {
-    icon: GraduationCap,
-    title: "Education & Scholarships",
-    desc: "Supporting academic dreams and access to quality learning opportunities.",
-    boxClass: "icon-box-blue",
-  },
-  {
-    icon: Stethoscope,
-    title: "Healthcare Career Opportunities",
-    desc: "Pathways into healthcare for aspiring professionals who need a lift.",
-    boxClass: "icon-box-gold",
-  },
-  {
-    icon: Briefcase,
-    title: "Small Business Support",
-    desc: "Empowering entrepreneurs with resources to start and grow their ventures.",
-    boxClass: "icon-box-blue",
-  },
-  {
-    icon: HeartHandshake,
-    title: "Community Impact Projects",
-    desc: "Funding and executing projects that uplift entire communities.",
-    boxClass: "icon-box-gold",
-  },
+/** Shorter display names for the four funded areas ("Other" is left to the form). */
+const AREAS: { id: CategoryId; title: string }[] = [
+  { id: "education", title: "Education and scholarships" },
+  { id: "healthcare", title: "Healthcare careers" },
+  { id: "business", title: "Small business support" },
+  { id: "community", title: "Community projects" },
 ];
+
+/** Required, category-specific documents, read from the same config the form uses. */
+function requiredDocs(category: string, level?: string) {
+  return getCategoryDocuments(category, level)
+    .filter((d) => d.requirement === "required")
+    .map((d) => d.label);
+}
+
+function needs(id: CategoryId): { label?: string; docs: string[] }[] {
+  if (id === "education") {
+    return EDUCATION_LEVELS.map((l) => ({ label: l.id === "undergraduate" ? "Undergraduate" : "Graduate", docs: requiredDocs(id, l.id) }));
+  }
+  return [{ docs: requiredDocs(id) }];
+}
 
 export default function SupportCategoriesSection() {
   return (
-    <section id="support" className="section bg-light">
-      <div className="container">
-        <div className="text-center mb-10">
-          <span className="eyebrow">What We Support</span>
-          <h2 className="section-title">Skills That Change Lives</h2>
-          <p className="section-desc mx-auto">
-            Our initiatives are focused on four key areas that create sustainable growth and meaningful impact.
+    <section id="support" className="section bg-light" aria-labelledby="support-title">
+      <div className="container fund">
+        <div className="fund-intro">
+          <h2 id="support-title" className="display-title">Four areas we fund</h2>
+          <p className="fund-lead">
+            Each area has its own questions and documents. Pick the one closest to what you need; you can see
+            exactly what to prepare before you start.
           </p>
+          <p className="fund-note">
+            Every application also needs a passport photograph, a valid ID and proof of payment.
+          </p>
+          <Link href="/apply" className="fund-cta">
+            Start an application <ArrowRight size={16} aria-hidden />
+          </Link>
         </div>
 
-        <div className="card-grid cols-2 cols-4" style={{ maxWidth: 960, margin: "0 auto" }}>
-          {categories.map(({ icon: Icon, title, desc, boxClass }, i) => (
-            <Reveal key={i} delay={i * 100}>
-              <div className={`icon-box ${boxClass}`}>
-                <Icon size={22} />
-              </div>
-              <h3 style={{ fontSize: "1rem", fontWeight: 700, marginBottom: "0.5rem", color: "var(--text-dark)" }}>
-                {title}
-              </h3>
-              <p style={{ fontSize: "0.875rem", color: "var(--text-muted)", lineHeight: 1.65 }}>
-                {desc}
-              </p>
-            </Reveal>
-          ))}
-        </div>
+        <ul className="fund-list">
+          {AREAS.map(({ id, title }) => {
+            const cat = CATEGORIES.find((c) => c.id === id);
+            return (
+              <li key={id} className="fund-item">
+                <h3>{title}</h3>
+                <p className="fund-desc">{cat?.description}</p>
+                <div className="fund-needs">
+                  <p className="fund-needs-head">You&rsquo;ll need</p>
+                  {needs(id).map(({ label, docs }) => (
+                    <p key={label ?? id}>
+                      {label && <strong>{label}: </strong>}
+                      {docs.join(", ")}
+                    </p>
+                  ))}
+                </div>
+              </li>
+            );
+          })}
+        </ul>
       </div>
     </section>
   );
